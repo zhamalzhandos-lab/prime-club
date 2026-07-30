@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакты — Prime</title>
+<meta name="description" content="Как добраться до компьютерного клуба Prime, режим работы и способы связи.">
+<style>
+/* =========================================================
+   PRIME — компьютерный клуб
+   Design tokens
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap');
+
+:root{
+  --bg:            #0B0E15;
+  --bg-elevated:   #12161F;
+  --surface:       #1A1F2C;
+  --surface-2:     #212736;
+  --border:        #262D3F;
+  --text:          #E9ECF4;
+  --text-muted:    #8A93AC;
+  --text-faint:    #5B6478;
+
+  --gold:          #FFB84D;
+  --gold-dim:      #7A5C2A;
+  --teal:          #4DE8C4;
+  --teal-dim:      #123B34;
+  --red:           #FF6B6B;
+  --red-dim:       #3B1E22;
+  --violet:        #8B7CF6;
+
+  --font-display:  'Sora', sans-serif;
+  --font-body:     'Inter', sans-serif;
+  --font-mono:     'JetBrains Mono', monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  --container: 1180px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+ul{ margin:0; padding:0; list-style:none; }
+h1,h2,h3,h4{ font-family:var(--font-display); margin:0; line-height:1.12; letter-spacing:-0.01em; }
+p{ margin:0; }
+button{ font-family:inherit; cursor:pointer; }
+
+.container{
+  width:100%;
+  max-width:var(--container);
+  margin:0 auto;
+  padding:0 24px;
+}
+
+:focus-visible{
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+}
+
+/* Eyebrow / labels */
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.eyebrow::before{
+  content:"";
+  width:6px; height:6px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 8px var(--gold);
+}
+
+/* =========================================================
+   Header / nav
+   ========================================================= */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(11,14,21,0.86);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:72px;
+}
+.logo{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:22px;
+  letter-spacing:-0.02em;
+  color:var(--text);
+  display:flex;
+  align-items:baseline;
+  gap:2px;
+}
+.logo span{ color:var(--gold); }
+
+.nav-links{
+  display:flex;
+  gap:36px;
+  font-size:15px;
+  font-weight:500;
+}
+.nav-links a{
+  color:var(--text-muted);
+  transition:color .18s ease;
+  position:relative;
+}
+.nav-links a:hover{ color:var(--text); }
+.nav-links a.active{ color:var(--text); }
+.nav-links a.active::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:-24px;
+  height:2px;
+  background:var(--gold);
+}
+
+.nav-cta{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px 22px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:14.5px;
+  border:1px solid transparent;
+  transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  white-space:nowrap;
+}
+.btn:active{ transform:scale(0.97); }
+.btn-primary{
+  background:var(--gold);
+  color:#1A1204;
+}
+.btn-primary:hover{ background:#ffc772; }
+.btn-ghost{
+  background:transparent;
+  color:var(--text);
+  border-color:var(--border);
+}
+.btn-ghost:hover{ border-color:var(--text-muted); }
+.btn-block{ width:100%; }
+
+.burger{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  background:none;
+  border:none;
+  padding:8px;
+}
+.burger span{
+  width:22px; height:2px;
+  background:var(--text);
+  border-radius:2px;
+  transition:transform .2s ease, opacity .2s ease;
+}
+.mobile-menu{
+  display:none;
+  flex-direction:column;
+  padding:8px 24px 28px;
+  border-top:1px solid var(--border);
+  background:var(--bg-elevated);
+}
+.mobile-menu a{
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+  color:var(--text-muted);
+  font-weight:500;
+}
+.mobile-menu a.active{ color:var(--gold); }
+.mobile-menu .btn{ margin-top:16px; }
+.mobile-menu.open{ display:flex; }
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero{
+  padding:72px 0 96px;
+  border-bottom:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  top:-140px; right:-160px;
+  width:520px; height:520px;
+  background:radial-gradient(circle, rgba(255,184,77,0.14) 0%, rgba(255,184,77,0) 70%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr 0.95fr;
+  gap:56px;
+  align-items:center;
+}
+.hero h1{
+  font-size:clamp(34px, 4.6vw, 54px);
+  margin:18px 0 20px;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--gold);
+}
+.hero-sub{
+  color:var(--text-muted);
+  font-size:17px;
+  max-width:480px;
+  margin-bottom:32px;
+}
+.hero-actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:36px;
+}
+.hero-stats{
+  display:flex;
+  gap:32px;
+}
+.hero-stat b{
+  display:block;
+  font-family:var(--font-display);
+  font-size:24px;
+}
+.hero-stat span{
+  color:var(--text-faint);
+  font-size:13px;
+}
+
+/* Live seat preview card in hero */
+.live-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:24px;
+}
+.live-card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+.live-count{
+  font-family:var(--font-mono);
+}
+.live-count b{
+  font-size:30px;
+  color:var(--teal);
+}
+.live-count-label{
+  font-size:12px;
+  color:var(--text-faint);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.mini-grid{
+  display:grid;
+  grid-template-columns:repeat(8, 1fr);
+  gap:8px;
+  margin-bottom:16px;
+}
+.seat-dot{
+  aspect-ratio:1;
+  border-radius:7px;
+  background:var(--teal-dim);
+  border:1px solid rgba(77,232,196,0.35);
+}
+.seat-dot.occupied{ background:var(--red-dim); border-color:rgba(255,107,107,0.35); }
+.seat-dot.vip{ background:var(--gold-dim); border-color:rgba(255,184,77,0.4); }
+.live-legend{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+  font-size:12.5px;
+  color:var(--text-muted);
+}
+.live-legend span{ display:flex; align-items:center; gap:6px; }
+.legend-dot{ width:9px; height:9px; border-radius:3px; }
+.legend-dot.free{ background:var(--teal); }
+.legend-dot.busy{ background:var(--red); }
+.legend-dot.vip{ background:var(--gold); }
+
+/* =========================================================
+   Section shell
+   ========================================================= */
+.section{ padding:88px 0; }
+.section-alt{ background:var(--bg-elevated); }
+.section-head{
+  max-width:600px;
+  margin-bottom:48px;
+}
+.section-head h2{
+  font-size:clamp(26px,3.4vw,38px);
+  margin-top:14px;
+}
+.section-head p{
+  color:var(--text-muted);
+  margin-top:14px;
+  font-size:16px;
+}
+
+/* Cards grid (services teaser / features) */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:22px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  padding:28px;
+  transition:border-color .18s ease, transform .18s ease;
+}
+.card:hover{ border-color:var(--gold-dim); transform:translateY(-3px); }
+.card-icon{
+  width:44px; height:44px;
+  border-radius:11px;
+  background:var(--surface-2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:18px;
+  color:var(--gold);
+}
+.card h3{ font-size:18px; margin-bottom:10px; }
+.card p{ color:var(--text-muted); font-size:14.5px; }
+
+/* =========================================================
+   Pricing / services
+   ========================================================= */
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.price-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.price-card.featured{
+  border-color:var(--gold);
+  background:linear-gradient(180deg, rgba(255,184,77,0.08), var(--surface) 40%);
+  position:relative;
+}
+.price-card.featured::before{
+  content:"популярный";
+  position:absolute;
+  top:-13px; left:30px;
+  background:var(--gold);
+  color:#1A1204;
+  font-family:var(--font-mono);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  padding:5px 12px;
+  border-radius:999px;
+  font-weight:700;
+}
+.price-name{ font-size:14px; color:var(--text-muted); font-weight:600; }
+.price-value{ font-family:var(--font-display); font-size:34px; }
+.price-value span{ font-size:14px; color:var(--text-faint); font-family:var(--font-body); font-weight:400; }
+.price-list{ display:flex; flex-direction:column; gap:10px; font-size:14.5px; color:var(--text-muted); }
+.price-list li{ display:flex; gap:10px; align-items:flex-start; }
+.price-list li::before{ content:"✓"; color:var(--teal); font-weight:700; flex-shrink:0; }
+
+/* Zones table */
+.zones-table{
+  width:100%;
+  border-collapse:collapse;
+  overflow:hidden;
+  border-radius:var(--radius-md);
+  border:1px solid var(--border);
+}
+.zones-table th, .zones-table td{
+  padding:16px 20px;
+  text-align:left;
+  font-size:14.5px;
+}
+.zones-table thead{
+  background:var(--surface-2);
+  font-family:var(--font-mono);
+  text-transform:uppercase;
+  font-size:12px;
+  letter-spacing:.06em;
+  color:var(--text-faint);
+}
+.zones-table tbody tr{ border-top:1px solid var(--border); }
+.zones-table tbody tr:hover{ background:var(--surface); }
+.tag{
+  display:inline-block;
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-family:var(--font-mono);
+}
+.tag-teal{ background:var(--teal-dim); color:var(--teal); }
+.tag-gold{ background:var(--gold-dim); color:var(--gold); }
+.tag-violet{ background:rgba(139,124,246,0.15); color:var(--violet); }
+
+/* =========================================================
+   Booking page — seat map
+   ========================================================= */
+.booking-layout{
+  display:grid;
+  grid-template-columns:1.3fr 0.9fr;
+  gap:32px;
+  align-items:start;
+}
+.map-panel, .form-panel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:28px;
+}
+.map-panel-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.map-panel-head h3{ font-size:18px; }
+.map-legend{
+  display:flex;
+  gap:16px;
+  font-size:13px;
+  color:var(--text-muted);
+  flex-wrap:wrap;
+}
+.map-legend span{ display:flex; align-items:center; gap:6px; }
+
+.floor{
+  background:var(--bg-elevated);
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  padding:22px;
+}
+.zone-label{
+  font-family:var(--font-mono);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--text-faint);
+  margin:22px 0 10px;
+}
+.zone-label:first-child{ margin-top:0; }
+.seat-grid{
+  display:grid;
+  grid-template-columns:repeat(6, 1fr);
+  gap:10px;
+}
+@media (min-width:1440px){
+  .seat-grid{ grid-template-columns:repeat(8,1fr); }
+}
+.seat{
+  aspect-ratio:1;
+  border-radius:9px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-mono);
+  font-size:12px;
+  font-weight:600;
+  color:var(--text-muted);
+  cursor:pointer;
+  transition:transform .12s ease, border-color .12s ease;
+}
+.seat:hover:not(.occupied){ transform:translateY(-2px); }
+.seat.free{ border-color:rgba(77,232,196,0.4); color:var(--teal); }
+.seat.occupied{
+  background:var(--red-dim);
+  border-color:rgba(255,107,107,0.3);
+  color:var(--red);
+  cursor:not-allowed;
+  opacity:0.75;
+}
+.seat.vip.free{ border-color:rgba(255,184,77,0.5); color:var(--gold); }
+.seat.selected{
+  background:var(--gold);
+  color:#1A1204;
+  border-color:var(--gold);
+}
+
+.form-panel h3{ font-size:18px; margin-bottom:6px; }
+.form-panel .hint{ color:var(--text-faint); font-size:13.5px; margin-bottom:22px; }
+.field{ margin-bottom:16px; }
+.field label{
+  display:block;
+  font-size:13px;
+  color:var(--text-muted);
+  margin-bottom:7px;
+  font-weight:500;
+}
+.field input, .field select{
+  width:100%;
+  background:var(--bg-elevated);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:12px 14px;
+  color:var(--text);
+  font-family:inherit;
+  font-size:14.5px;
+}
+.field input:focus, .field select:focus{ border-color:var(--gold); outline:none; }
+.field-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.selected-seat-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--bg-elevated);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:8px 14px;
+  font-family:var(--font-mono);
+  font-size:13px;
+  margin-bottom:18px;
+}
+.selected-seat-chip b{ color:var(--gold); }
+.form-msg{
+  margin-top:14px;
+  font-size:13.5px;
+  padding:12px 14px;
+  border-radius:var(--radius-sm);
+  display:none;
+}
+.form-msg.show{ display:block; }
+.form-msg.success{ background:var(--teal-dim); color:var(--teal); }
+.form-msg.error{ background:var(--red-dim); color:var(--red); }
+
+/* =========================================================
+   About page
+   ========================================================= */
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:56px;
+  align-items:center;
+}
+.about-media{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:34px;
+  aspect-ratio:4/3;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.about-media .big-num{
+  font-family:var(--font-display);
+  font-size:64px;
+  color:var(--gold);
+}
+.timeline{ display:flex; flex-direction:column; gap:26px; margin-top:8px; }
+.timeline-item{ display:flex; gap:18px; }
+.timeline-year{
+  font-family:var(--font-mono);
+  color:var(--gold);
+  font-size:14px;
+  width:56px;
+  flex-shrink:0;
+  padding-top:2px;
+}
+.timeline-body h4{ font-size:15.5px; margin-bottom:5px; }
+.timeline-body p{ color:var(--text-muted); font-size:14px; }
+
+.values-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.value-item{ text-align:left; }
+.value-item .num{
+  font-family:var(--font-mono);
+  color:var(--text-faint);
+  font-size:13px;
+  margin-bottom:10px;
+}
+.value-item h4{ font-size:16px; margin-bottom:8px; }
+.value-item p{ color:var(--text-muted); font-size:14px; }
+
+/* =========================================================
+   Contact page
+   ========================================================= */
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+.contact-list{ display:flex; flex-direction:column; gap:22px; margin-top:28px; }
+.contact-row{ display:flex; gap:16px; }
+.contact-row .ic{
+  width:42px; height:42px;
+  border-radius:11px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--gold);
+  flex-shrink:0;
+}
+.contact-row h4{ font-size:14.5px; margin-bottom:3px; }
+.contact-row p, .contact-row a{ color:var(--text-muted); font-size:14.5px; }
+.map-embed{
+  border-radius:var(--radius-lg);
+  border:1px solid var(--border);
+  overflow:hidden;
+  aspect-ratio:16/10;
+  background:var(--surface);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--text-faint);
+  font-family:var(--font-mono);
+  font-size:13px;
+}
+
+/* =========================================================
+   CTA band
+   ========================================================= */
+.cta-band{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:64px 0;
+  text-align:center;
+}
+.cta-band h2{ font-size:clamp(24px,3.4vw,32px); margin-bottom:14px; }
+.cta-band p{ color:var(--text-muted); margin-bottom:28px; }
+.cta-band-actions{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+/* =========================================================
+   Footer
+   ========================================================= */
+.site-footer{ padding:56px 0 32px; }
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:32px;
+  padding-bottom:36px;
+}
+.footer-brand p{ color:var(--text-muted); font-size:14px; margin-top:12px; max-width:260px; }
+.footer-col h5{
+  font-family:var(--font-mono);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--text-faint);
+  margin-bottom:16px;
+}
+.footer-col ul{ display:flex; flex-direction:column; gap:10px; }
+.footer-col a{ color:var(--text-muted); font-size:14.5px; }
+.footer-col a:hover{ color:var(--text); }
+.footer-bottom{
+  border-top:1px solid var(--border);
+  padding-top:24px;
+  display:flex;
+  justify-content:space-between;
+  color:var(--text-faint);
+  font-size:13px;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width:1000px){
+  .hero-grid{ grid-template-columns:1fr; }
+  .booking-layout{ grid-template-columns:1fr; }
+  .cards-grid{ grid-template-columns:repeat(2,1fr); }
+  .pricing-grid{ grid-template-columns:1fr; }
+  .about-grid{ grid-template-columns:1fr; }
+  .contact-grid{ grid-template-columns:1fr; }
+  .values-grid{ grid-template-columns:repeat(2,1fr); }
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width:768px){
+  .nav-links{ display:none; }
+  .nav-cta .btn{ display:none; }
+  .burger{ display:flex; }
+  .cards-grid{ grid-template-columns:1fr; }
+  .seat-grid{ grid-template-columns:repeat(5,1fr); }
+  .footer-grid{ grid-template-columns:1fr; gap:24px; }
+  .values-grid{ grid-template-columns:1fr; }
+  .field-row{ grid-template-columns:1fr; }
+}
+@media (max-width:400px){
+  .seat-grid{ grid-template-columns:repeat(4,1fr); }
+  .mini-grid{ grid-template-columns:repeat(6,1fr); }
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="logo">PRIME<span>.</span></a>
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="about.html">О нас</a>
+      <a href="services.html">Услуги</a>
+      <a href="booking.html">Бронирование</a>
+      <a href="contact.html" class="active">Контакты</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="booking.html" class="btn btn-primary">Забронировать</a>
+    </div>
+    <button class="burger" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu">
+    <a href="index.html">Главная</a>
+    <a href="about.html">О нас</a>
+    <a href="services.html">Услуги</a>
+    <a href="booking.html">Бронирование</a>
+    <a href="contact.html" class="active">Контакты</a>
+    <a href="booking.html" class="btn btn-primary btn-block">Забронировать</a>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="container contact-grid">
+      <div>
+        <p class="eyebrow">Контакты</p>
+        <h2 style="margin-top:14px; font-size:clamp(26px,3.4vw,38px);">Как нас найти</h2>
+        <p style="color:var(--text-muted); margin-top:12px;">Работаем круглосуточно — заезжай в любое время, но место лучше забронировать заранее.</p>
+
+        <div class="contact-list">
+          <div class="contact-row">
+            <div class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s7-7.3 7-12.5S16.4 2 12 2 5 4.8 5 9.5 12 22 12 22z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
+            </div>
+            <div>
+              <h4>Адрес</h4>
+              <p>Аль-Фараби 15, Актау</p>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z" stroke="currentColor" stroke-width="1.7"/></svg>
+            </div>
+            <div>
+              <h4>Телефон</h4>
+              <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="1.7"/></svg>
+            </div>
+            <div>
+              <h4>Почта</h4>
+              <a href="mailto:hello@prime-club.kz">hello@prime-club.kz</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h4>Режим работы</h4>
+              <p>Круглосуточно, без выходных</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:32px; display:flex; gap:12px;">
+          <a href="booking.html" class="btn btn-primary">Забронировать место</a>
+          <a href="tel:+70000000000" class="btn btn-ghost">Позвонить</a>
+        </div>
+      </div>
+
+      <div class="map-embed">Карта проезда</div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">PRIME<span>.</span></a>
+        <p>Компьютерный клуб для тех, кто играет всерьёз. Забронируй место онлайн — приходи и играй.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Навигация</h5>
+        <ul>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="services.html">Услуги</a></li>
+          <li><a href="booking.html">Бронирование</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Контакты</h5>
+        <ul>
+          <li><a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
+          <li><a href="mailto:hello@prime-club.kz">hello@prime-club.kz</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Режим работы</h5>
+        <ul>
+          <li>Круглосуточно</li>
+          <li>Без выходных</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Prime. Все права защищены.</span>
+      <span>Сделано для игроков</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   PRIME — общая логика: меню, карта мест, бронирование
+   ========================================================= */
+
+/* ---- Бургер-меню ---- */
+document.addEventListener('DOMContentLoaded', () => {
+  const burger = document.querySelector('.burger');
+  const menu = document.querySelector('.mobile-menu');
+  if(burger && menu){
+    burger.addEventListener('click', () => {
+      menu.classList.toggle('open');
+      burger.setAttribute('aria-expanded', menu.classList.contains('open'));
+    });
+  }
+});
+
+/* ---- Данные по местам ----
+   zone: standard | vip
+   status: free | occupied
+   Хранится в localStorage, чтобы бронирование "работало" между визитами. */
+const SEAT_COUNT = { standard: 18, vip: 6 };
+
+function buildDefaultSeats(){
+  const seats = [];
+  let id = 1;
+  for(let i=0;i<SEAT_COUNT.standard;i++){
+    seats.push({
+      id: 'PC-' + String(id).padStart(2,'0'),
+      zone: 'standard',
+      status: Math.random() < 0.35 ? 'occupied' : 'free'
+    });
+    id++;
+  }
+  for(let i=0;i<SEAT_COUNT.vip;i++){
+    seats.push({
+      id: 'VIP-' + String(id).padStart(2,'0'),
+      zone: 'vip',
+      status: Math.random() < 0.5 ? 'occupied' : 'free'
+    });
+    id++;
+  }
+  return seats;
+}
+
+function getSeats(){
+  try{
+    const raw = localStorage.getItem('prime_seats');
+    if(raw) return JSON.parse(raw);
+  }catch(e){ /* localStorage недоступен — используем данные по умолчанию */ }
+  const seats = buildDefaultSeats();
+  saveSeats(seats);
+  return seats;
+}
+
+function saveSeats(seats){
+  try{ localStorage.setItem('prime_seats', JSON.stringify(seats)); }
+  catch(e){ /* тихо игнорируем, если хранилище недоступно */ }
+}
+
+/* ---- Мини-карта в hero (главная страница) ---- */
+function renderMiniGrid(){
+  const grid = document.querySelector('.mini-grid');
+  const countEl = document.querySelector('.js-free-count');
+  if(!grid) return;
+  const seats = getSeats();
+  grid.innerHTML = '';
+  seats.slice(0, 24).forEach(s => {
+    const dot = document.createElement('div');
+    dot.className = 'seat-dot' + (s.status === 'occupied' ? ' occupied' : (s.zone === 'vip' ? ' vip' : ''));
+    grid.appendChild(dot);
+  });
+  if(countEl){
+    const free = seats.filter(s => s.status === 'free').length;
+    countEl.textContent = free + ' / ' + seats.length;
+  }
+}
+
+/* ---- Полная карта мест (страница бронирования) ---- */
+let selectedSeatId = null;
+
+function renderFullMap(){
+  const standardEl = document.querySelector('[data-zone="standard"]');
+  const vipEl = document.querySelector('[data-zone="vip"]');
+  if(!standardEl && !vipEl) return;
+
+  const seats = getSeats();
+  [standardEl, vipEl].forEach(el => { if(el) el.innerHTML = ''; });
+
+  seats.forEach(s => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'seat ' + s.status + (s.zone === 'vip' ? ' vip' : '');
+    btn.textContent = s.id.split('-')[1];
+    btn.setAttribute('aria-label', s.id + (s.status === 'occupied' ? ', занято' : ', свободно'));
+    btn.disabled = s.status === 'occupied';
+
+    btn.addEventListener('click', () => selectSeat(s.id));
+
+    const target = s.zone === 'vip' ? vipEl : standardEl;
+    if(target) target.appendChild(btn);
+  });
+
+  updateFreeSummary(seats);
+}
+
+function updateFreeSummary(seats){
+  const el = document.querySelector('.js-map-summary');
+  if(!el) return;
+  const free = seats.filter(s => s.status === 'free').length;
+  el.textContent = 'Свободно ' + free + ' из ' + seats.length + ' мест';
+}
+
+function selectSeat(id){
+  selectedSeatId = id;
+  document.querySelectorAll('.seat').forEach(el => el.classList.remove('selected'));
+  const seats = getSeats();
+  const seat = seats.find(s => s.id === id);
+  if(!seat) return;
+
+  const idx = [...document.querySelectorAll('.seat')].findIndex(el => el.textContent === id.split('-')[1] && !el.disabled);
+  document.querySelectorAll('.seat').forEach(el => {
+    if(el.textContent === id.split('-')[1] && !el.disabled){
+      el.classList.add('selected');
+    }
+  });
+
+  const chip = document.querySelector('.js-selected-chip');
+  if(chip){
+    chip.style.display = 'inline-flex';
+    chip.querySelector('b').textContent = id;
+  }
+  const hiddenInput = document.querySelector('#seatId');
+  if(hiddenInput) hiddenInput.value = id;
+}
+
+/* ---- Форма бронирования ---- */
+function initBookingForm(){
+  const form = document.querySelector('#bookingForm');
+  if(!form) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = form.querySelector('.form-msg');
+    const seatId = form.querySelector('#seatId').value;
+
+    if(!seatId){
+      showMsg(msg, 'error', 'Сначала выбери свободное место на карте выше.');
+      return;
+    }
+
+    const name = form.querySelector('#name').value.trim();
+    const phone = form.querySelector('#phone').value.trim();
+    const time = form.querySelector('#time').value;
+
+    if(!name || !phone || !time){
+      showMsg(msg, 'error', 'Заполни имя, телефон и время — без этого бронь не оформить.');
+      return;
+    }
+
+    const seats = getSeats();
+    const seat = seats.find(s => s.id === seatId);
+    if(!seat || seat.status === 'occupied'){
+      showMsg(msg, 'error', 'Это место уже заняли, пока ты заполнял форму. Выбери другое.');
+      renderFullMap();
+      return;
+    }
+
+    seat.status = 'occupied';
+    saveSeats(seats);
+    renderFullMap();
+    renderMiniGrid();
+
+    showMsg(msg, 'success', 'Место ' + seatId + ' забронировано на ' + time + '. Ждём, ' + name + '!');
+    form.reset();
+    document.querySelector('#seatId').value = '';
+    const chip = document.querySelector('.js-selected-chip');
+    if(chip) chip.style.display = 'none';
+    selectedSeatId = null;
+  });
+}
+
+function showMsg(el, type, text){
+  if(!el) return;
+  el.textContent = text;
+  el.className = 'form-msg show ' + type;
+}
+
+/* ---- Инициализация ---- */
+document.addEventListener('DOMContentLoaded', () => {
+  renderMiniGrid();
+  renderFullMap();
+  initBookingForm();
+});
+
+</script>
+</body>
+</html>
